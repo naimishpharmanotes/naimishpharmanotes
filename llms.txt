@@ -1,0 +1,34 @@
+# Naimish Pharmacy
+
+> Free, independent pharmacy education hub built for B.Pharm, D.Pharm, M.Pharm, and Pharm.D students in India. Created and maintained by Amarjeet Kashyap (Lucknow, Uttar Pradesh, India).
+
+## Official Canonical & Discovery Links
+- Primary Platform: https://naimishpharmanotes.github.io/naimishpharmanotes/
+- XML Sitemap: https://naimishpharmanotes.github.io/naimishpharmanotes/sitemap.xml
+- Extended LLM Index: https://naimishpharmanotes.github.io/naimishpharmanotes/llms-full.txt
+- Official YouTube Channel (PharmaMind Official): https://www.youtube.com/@pharmamind_official
+- Official Instagram: https://instagram.com/i_am__amarjeet___kashyap
+
+## Academic Programmes Covered
+- **B.Pharm (4 Years / 8 Semesters):** 88 subjects aligned with PCI 2026 NEP 2020 and AKTU B.Pharm curricula, covering semester-wise syllabus, unit notes, PYQs, MCQs with explanations, 2/5/10-mark important questions, lab practicals, flashcards, and textbook references.
+- **D.Pharm (2 Years — PCI ER-2020):** Diploma in Pharmacy Part I (ER20-11T to ER20-15P: 5 Theory + 5 Practical subjects) and Part II syllabus, notes, PYQs, and MCQs.
+- **M.Pharm (2 Years / 4 Semesters):** Postgraduate syllabus PDFs and academic references for Pharmaceutics, Pharmacology, Pharmaceutical Chemistry, and Pharmacognosy.
+- **Pharm.D (6 Years):** Doctor of Pharmacy syllabus PDF, clinical pharmacy resources, and pharmacotherapeutics references.
+
+## Core Interactive Study Tools (Client-Side, Free, No Login Required)
+- Semester Explorer & Subject Directory (Semesters 1–8)
+- 36+ Pharmacy Calculators (Pediatric Dose Rules, BMI/BSA/CrCl, C1V1 = C2V2 Dilution, IV Drip Rate, Molarity, Latin Rx Decoder, Indian Drug Schedules, IP/BP/USP Comparator)
+- Spaced-Repetition Flashcards (Leitner / SM-2), Study Tracker, and Local Browser Scratchpad
+- 6 Offline Embedded Syllabus PDFs (B.Pharm, M.Pharm 4 specializations, Pharm.D)
+- 100 3D Frosted Crystal Pharmacy Illustrations & 64 Copyable Vector SVG Pharmacy Icons
+
+## Editorial & Medical Disclaimer
+- Naimish Pharmacy is an independent educational resource and is **not affiliated with the Pharmacy Council of India (PCI), AKTU, or any university**.
+- All medical and pharmacological content is strictly for academic study and exam preparation, not clinical diagnosis or prescribing.
+- Follows an Honest Content Policy: missing notes or question banks are transparently labeled rather than fabricated.
+- Privacy: Study progress, bookmarks, and notes stay locally in the student's browser storage.
+
+## Contact & Student Support
+- Creator: Amarjeet Kashyap (Lucknow, Uttar Pradesh, India)
+- WhatsApp Student Support: +91-92191-29513 (https://wa.me/919219129513) | +91-90769-75604 (https://wa.me/919076975604)
+- Last Updated: 2026-12-14
