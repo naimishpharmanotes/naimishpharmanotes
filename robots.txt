@@ -1,13 +1,6 @@
-# Naimish Pharmacy — Origin-Root robots.txt
-# Deploy at: https://naimishpharmanotes.github.io/robots.txt
-# Updated: 2026-12-14
-
-# Standard Search Crawlers
 User-agent: *
 Allow: /
-Content-Signal: ai-train=no, search=yes, ai-input=yes
 
-# Tier 1: Search Indexing & AI Search Citations (ALLOW)
 User-agent: Googlebot
 Allow: /
 
@@ -17,30 +10,13 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-# Tier 2: User-Triggered AI Fetchers (ALLOW)
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-# Tier 3: Bulk AI Model Training Crawlers (Optional: change Disallow to Allow if you want open training)
 User-agent: GPTBot
-Disallow: /
+Allow: /
 
 User-agent: ClaudeBot
-Disallow: /
+Allow: /
 
-User-agent: Google-Extended
-Disallow: /
+User-agent: PerplexityBot
+Allow: /
 
 Sitemap: https://naimishpharmanotes.github.io/naimishpharmanotes/sitemap.xml

@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- Canonical Single-Page Hub (No #hash URLs — Google ignores hash fragments in sitemaps) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://naimishpharmanotes.github.io/naimishpharmanotes/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://naimishpharmanotes.github.io/naimishpharmanotes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://naimishpharmanotes.github.io/naimishpharmanotes/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://naimishpharmanotes.github.io/naimishpharmanotes/llms.txt</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
