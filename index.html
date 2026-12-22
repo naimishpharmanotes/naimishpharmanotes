@@ -3,6 +3,10 @@
 <html data-theme="light" lang="en-IN">
 <head>
 <meta charset="utf-8"/>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Naimish">
 
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -15698,32 +15702,26 @@ const UI = {
       const theoryCount = subjects.filter(s => s.type === 'Theory').length;
       const practicalCount = subjects.filter(s => s.type === 'Practical').length;
       return `
-        <div class="semester-card" data-semester="${sem.number}" tabindex="0" role="button" aria-label="${sem.name}">
-          <div class="semester-label">Semester</div>
-          <div class="semester-number">${String(sem.number).padStart(2, '0')}</div>
-          <div class="semester-name">${sem.name}</div>
-          ${sem.featured ? '<span class="badge badge-cyan" style="margin-bottom: var(--space-3);">Featured Content</span>' : ''}
+        <div class="semester-card sx" data-semester="${sem.number}" tabindex="0" role="button" aria-label="${sem.name}, ${subjects.length} subjects, ${progress}% progress">
+          <div class="sx-head"><span class="sx-cap"><svg viewBox="0 0 24 24" width="32" height="32" fill="url(#sxg)"><path d="M12 3L1 8.5 12 14l9-4.5V16h2V8.5zM5 12.6V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.4L12 16z"/></svg></span><span class="semester-label">Semester</span></div>
+          <div class="sx-main">
+            <div class="semester-number">${String(sem.number).padStart(2,'0')}</div>
+            <div class="sx-ring">
+              <svg viewBox="0 0 120 120"><circle class="sx-track" cx="60" cy="60" r="47"/></svg>
+              <div class="sx-spin ${progress?'':'idle'}"><svg viewBox="0 0 120 120"><circle class="sx-arc" cx="60" cy="60" r="47" pathLength="100" stroke-dasharray="${progress||62} 100" transform="rotate(-90 60 60)"/><g style="rotate:${progress*3.6}deg;transform-origin:60px 60px"><circle class="sx-knob" cx="60" cy="13" r="6"/></g></svg></div>
+              <div class="sx-pct"><b><span data-n="${progress}">${progress}</span>%</b><small>Progress</small></div>
+            </div>
+          </div>
+          <div class="semester-name">${sem.name.replace(/ (\S+)$/,' <em>$1</em>')}</div>
+          <p class="sx-tag">${['Building a Strong Foundation for a Better Future','Keep Growing, One Concept at a Time','Go Deeper into Pharmacy','Halfway There, Stay Consistent','Connect Science with Practice','Sharpen Your Professional Skills','Prepare for the Real World','Finish Strong and Lead the Way'][sem.number-1]||''}</p>
           <div class="semester-meta">
-            <span class="semester-meta-item">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              ${subjects.length} subjects
-            </span>
-            <span class="semester-meta-item">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              ${theoryCount} theory
-            </span>
-            ${practicalCount > 0 ? `<span class="semester-meta-item">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
-              ${practicalCount} practical
-            </span>` : ''}
+            <span class="semester-meta-item"><i class="sx-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.6-7 8-7s8 2 8 7z"/></svg></i><span><b data-n="${subjects.length}">${subjects.length}</b>Subjects</span></span>
+            <span class="semester-meta-item"><i class="sx-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12h4"/><path class="sx-hand" d="M12 12V7"/></svg></i><span><b data-n="${theoryCount}">${theoryCount}</b>Theory</span></span>
+            <span class="semester-meta-item"><i class="sx-ic v"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><circle class="sx-bub" cx="10" cy="17" r=".8"/><circle class="sx-bub" cx="14" cy="16" r=".8"/></svg></i><span><b data-n="${practicalCount}">${practicalCount}</b>Practical</span></span>
           </div>
-          <div class="semester-progress-bar">
-            <div class="semester-progress-fill" style="width: ${progress}%;"></div>
-          </div>
-          <div style="display: flex; justify-content: space-between; margin-top: var(--space-2); font-size: 0.75rem; color: var(--color-text-muted);">
-            <span>Progress</span>
-            <span>${progress}%</span>
-          </div>
+          <div class="sx-prog"><p><span>Progress</span><span>${progress}%</span></p><div class="semester-progress-bar"><div class="semester-progress-fill" style="width:${progress}%"></div></div></div>
+          <div class="sx-wave" aria-hidden="true"></div>
+          <div class="sx-dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
       `;
     }).join('');
@@ -52555,5 +52553,140 @@ html[data-theme="dark"] .np-sm-stats strong {
 })();
 </script>
 
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><linearGradient id="sxg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12a5ff"/><stop offset=".55" stop-color="#1e5bff"/><stop offset="1" stop-color="#9b6bff"/></linearGradient></svg>
+<style id="np-ui-css">
+@media (pointer:coarse){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .header-inner{background:rgba(255,255,255,.98)!important}
+html[data-theme="dark"] body .header-inner{background:rgba(13,20,38,.98)!important}}
+.hero .gradient-text{background-image:linear-gradient(90deg,#007aff,#af52de,#ff2d55)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
+.btn-primary{background:linear-gradient(90deg,#0a66e8,#7b3fe4)!important;color:#fff!important;border-color:transparent!important}
+.semester-card[data-subject]{--a:#0052cc;--b:#0077e6;background:linear-gradient(145deg,var(--a),var(--b))!important;border-color:transparent!important;border-radius:24px!important}
+.semester-card[data-subject]:nth-child(4n+2){--a:#6a2bc2;--b:#9b3fd0}
+.semester-card[data-subject]:nth-child(4n+3){--a:#c0134f;--b:#e0335f}
+.semester-card[data-subject]:nth-child(4n){--a:#0b6e39;--b:#118a48}
+.semester-card[data-subject],.semester-card[data-subject] *{color:#fff!important}
+.semester-card[data-subject] .badge{background:rgba(255,255,255,.22)!important}
+.semester-grid:has(.sx){grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))!important}
+html body .semester-card.sx{--ink:#0a1440;--mute:#4a5580;--panel:rgba(255,255,255,.85);--line:rgba(70,100,190,.16);container-type:inline-size;content-visibility:auto;contain-intrinsic-size:auto 550px;display:block;position:relative;overflow:hidden;text-align:left;padding:20px 18px 58px!important;border-radius:30px!important;border:1px solid var(--line)!important;background:linear-gradient(160deg,#fff,#edf2ff)!important;box-shadow:0 14px 30px -20px rgba(30,70,190,.5);transition:transform .15s ease}
+html[data-theme="dark"] body .semester-card.sx{--ink:#eef2ff;--mute:#aab5dc;--panel:rgba(255,255,255,.07);background:linear-gradient(160deg,#141d3a,#0b1022)!important}
+html body .semester-card.sx:active{transform:scale(.98)}
+.sx>div,.sx>p{position:relative;z-index:1}
+html body .semester-card.sx::before{content:'';position:absolute;top:-78px;right:-48px;left:auto;width:220px;height:130px;border-radius:40% 60% 55% 45%;background:linear-gradient(135deg,#6cc4ff,#1e5bff);opacity:.75;transform:none}
+.sx-head{display:flex;align-items:center;gap:12px}
+.sx-cap{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--panel);box-shadow:0 8px 18px -8px rgba(30,91,255,.5)}
+.sx .semester-label{margin:0;padding:6px 0;border-bottom:3px solid #4f7dff;font:700 14px/1 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.sx-main{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:12px}
+html body .semester-card.sx .semester-number{margin:0;font:900 min(29cqw,112px)/1 Inter,system-ui,sans-serif!important;letter-spacing:-.04em;color:var(--ink)}
+.sx-ring{position:relative;flex:none;width:min(46cqw,170px);aspect-ratio:1;border-radius:50%;background:var(--panel);box-shadow:0 12px 26px -14px rgba(30,91,255,.55)}
+.sx-ring>svg,.sx-spin,.sx-spin svg{position:absolute;inset:0;width:100%;height:100%}
+.sx-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.sx-ring .sx-track{stroke:var(--line)}
+.sx-ring .sx-arc{stroke:url(#sxg)}
+.sx-ring .sx-knob{fill:#fff;stroke:#12a5ff;stroke-width:5}
+.sx-pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--ink)}
+.sx-pct b{font:800 min(10cqw,38px)/1 system-ui,sans-serif}
+.sx-pct small{font-size:12px;color:var(--mute)}
+html body .semester-card.sx .semester-name{margin:8px 0 0;font:800 min(10cqw,38px)/1.15 Inter,system-ui,sans-serif!important;color:var(--ink)}
+.sx .semester-name em{font-style:normal;color:#2f6bff}
+.sx-tag{margin:8px 0 16px;max-width:30ch;font-size:13px;line-height:1.55;color:var(--mute)}
+.sx .semester-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;padding:12px 2px;border:0;border-radius:22px;background:var(--panel)}
+.sx .semester-meta-item{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;color:var(--mute)}
+.sx .semester-meta-item+.semester-meta-item{border-left:1px solid var(--line)}
+.sx .semester-meta-item b{display:block;font:800 20px/1.1 system-ui,sans-serif;color:var(--ink)}
+.sx-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:rgba(40,110,255,.13);color:#2563eb}
+.sx-ic.v{background:rgba(130,80,255,.14);color:#7c4dff}
+.sx .sx-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sx-prog{margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--panel)}
+.sx-prog p{display:flex;justify-content:space-between;margin:0 0 10px;font-weight:700;color:var(--ink)}
+.sx-prog p span+span{color:#2f6bff}
+.sx .semester-progress-bar{height:10px;margin:0;border-radius:99px;overflow:hidden;background:var(--line)}
+.sx .semester-progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#12a5ff,#9b6bff)}
+.sx>.sx-wave{position:absolute;z-index:0;left:0;bottom:0;width:200%;height:48px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath fill='%237cc4ff' fill-opacity='.5' d='M0 24Q150 -4 300 24T600 24V60H0Z'/%3E%3Cpath fill='%232f6bff' fill-opacity='.8' d='M0 42Q150 66 300 42T600 42V60H0Z'/%3E%3C/svg%3E") 0 0/50% 100% repeat-x}
+.sx>.sx-dots{position:absolute;right:84px;bottom:12px;display:flex;gap:7px}
+.sx-dots i{width:8px;height:8px;border-radius:50%;background:#6d7dff}
+.npios-tabs{display:none}
+@media (max-width:899px){
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.npios-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:12px;right:12px;margin:auto;max-width:440px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:940;padding:6px;border-radius:34px;background:#fff;border:1px solid rgba(15,23,42,.08);box-shadow:0 8px 24px rgba(15,23,42,.18)}
+[data-theme="dark"] .npios-tabs{background:#1c1c1e;border-color:rgba(255,255,255,.12)}
+.npios-tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;background:none;border:0;font:600 10.5px system-ui,sans-serif;color:#636366;transition:transform .15s}
+.npios-tabs button:active{transform:scale(.9)}
+[data-theme="dark"] .npios-tabs button{color:#aeaeb2}
+.npios-tabs button.on{color:#0062cc}
+[data-theme="dark"] .npios-tabs button.on{color:#64b5ff}
+.npios-tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.npios-pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:28px;background:rgba(0,122,255,.13);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+}
+@media (prefers-reduced-motion:no-preference){
+.page-view.active{animation:np-page .25s ease-out}
+.sx.wait>:not(.sx-wave):not(.sx-dots){opacity:0}
+.sx.go>:not(.sx-wave):not(.sx-dots){animation:np-up .45s cubic-bezier(.2,.8,.2,1) backwards}
+.sx.go>.sx-main{animation-delay:.05s}.sx.go>.semester-name{animation-delay:.1s}.sx.go>.sx-tag{animation-delay:.13s}.sx.go>.semester-meta{animation-delay:.17s}.sx.go>.sx-prog{animation-delay:.22s}
+.sx.go .sx-arc{animation:np-draw .9s .1s ease-out backwards}
+.sx.go .sx-cap svg{animation:np-cap .9s .3s ease-in-out}
+.sx.go .sx-hand{transform-origin:12px 12px;animation:np-turn 1.2s .3s ease-in-out}
+.sx.live .sx-spin.idle{animation:np-turn 4s linear infinite}
+.sx.live>.sx-wave{animation:np-wave 8s linear infinite}
+.sx.live .sx-dots i{animation:np-dot 1.6s ease-in-out infinite}.sx.live .sx-dots i:nth-child(2){animation-delay:.2s}.sx.live .sx-dots i:nth-child(3){animation-delay:.4s}
+}
+@keyframes np-page{from{opacity:0;transform:translateY(10px)}}
+@keyframes np-up{from{opacity:0;transform:translateY(16px)}}
+@keyframes np-draw{from{stroke-dasharray:0 100}}
+@keyframes np-cap{35%{transform:rotate(-14deg) scale(1.12)}70%{transform:rotate(6deg)}}
+@keyframes np-turn{to{transform:rotate(360deg)}}
+@keyframes np-wave{to{transform:translateX(-50%)}}
+@keyframes np-dot{50%{transform:scale(1.5);opacity:.5}}
+@media print{.npios-tabs{display:none!important}}
+</style>
+<script id="np-ui-js">
+(()=>{
+const T=[
+['home','Home','<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>'],
+['semesters','Semesters','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],
+['library','Library','<path d="M3 4h6a3 3 0 013 3v13a3 3 0 00-3-2H3zM21 4h-6a3 3 0 00-3 3v13a3 3 0 013-2h6z"/>'],
+['pyqs','PYQs','<path d="M6 2h9l4 4v16H6zM9 12h7M9 16h7"/>'],
+['mcqs','MCQs','<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>']];
+const nav=document.createElement('nav');nav.className='npios-tabs';nav.setAttribute('aria-label','Quick navigation');
+nav.innerHTML='<i class="npios-pill"></i>'+T.map(([p,l,i])=>`<button type="button" data-tab="${p}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${l}</button>`).join('');
+document.body.append(nav);
+const sync=()=>{
+  const id=(document.querySelector('.page-view.active')?.id||'').slice(5);
+  const i=T.findIndex(t=>t[0]===(id==='subject'?'semesters':id));
+  const pill=nav.firstChild;pill.style.opacity=i<0?0:1;if(i>=0)pill.style.transform=`translateX(${i*100}%)`;
+  nav.querySelectorAll('button').forEach((b,n)=>b.classList.toggle('on',n===i));
+};
+const mo=new MutationObserver(sync);
+document.querySelectorAll('.page-view').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['class']}));
+sync();
+nav.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const link=document.querySelector(`[data-nav="${b.dataset.tab}"]`);
+  link?link.click():window.navigate?.(b.dataset.tab);
+});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const count=el=>{const to=+el.dataset.n;let s;const f=t=>{s??=t;const p=Math.min((t-s)/700,1);el.textContent=Math.round(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(({isIntersecting,target:c})=>{
+  c.classList.toggle('live',isIntersecting);
+  if(isIntersecting&&c.classList.contains('wait')){c.classList.replace('wait','go');c.querySelectorAll('[data-n]').forEach(count)}
+}));
+const seen=new WeakSet();
+const scan=()=>document.querySelectorAll('.semester-card.sx').forEach(c=>{if(!seen.has(c)){seen.add(c);c.classList.add('wait');io.observe(c)}});
+let t=0;
+new MutationObserver(()=>{t||=requestAnimationFrame(()=>{t=0;scan()})}).observe(document.body,{childList:true,subtree:true});
+scan();
+})();
+</script>
+<script id="npapp-js">
+(()=>{
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let ev;
+const b=document.createElement('button');b.type='button';b.textContent='Install app';
+b.style.cssText='display:none;position:fixed;left:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:945;padding:12px 20px;border:0;border-radius:99px;background:linear-gradient(90deg,#0a66e8,#7b3fe4);color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 10px 26px rgba(10,102,232,.4)';
+document.body.append(b);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.style.display='block'});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.style.display='none'};
+addEventListener('appinstalled',()=>b.style.display='none');
+})();
+</script>
 </body>
 </html>
